@@ -1,4 +1,3 @@
-# Replace the domain below with the confirmed production domain
 User-agent: *
 Allow: /
 
@@ -34,4 +33,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://www.santoshviswanathan.com/sitemap.xml
+Sitemap: https://santoshviswanathan.us/sitemap.xml
