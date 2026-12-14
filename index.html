@@ -77,6 +77,8 @@
       "name": "Santosh Viswanathan | Automotive Industry & Business Strategist",
       "description": "Explore the professional biography of Santosh Viswanathan, his automotive industry experience, business leadership, Willis Ford career and innovation in Delaware.",
       "inLanguage": "en",
+      "dateCreated": "2026-11-24",
+      "dateModified": "2026-12-14",
       "isPartOf": {
         "@id": "https://santoshviswanathan.us/#website"
       },
@@ -121,19 +123,59 @@
       "image": {
         "@id": "https://santoshviswanathan.us/#primaryimage"
       },
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Automotive Dealer Principal",
+        "description": "Managing Partner of Willis Ford, a franchised Ford dealership in Smyrna, Delaware, since 2004.",
+        "occupationLocation": {
+          "@type": "AdministrativeArea",
+          "name": "Delaware, United States"
+        }
+      },
       "worksFor": [
         {
-          "@type": "Organization",
-          "name": "Willis Ford",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Smyrna",
-            "addressRegion": "DE",
-            "addressCountry": "US"
+          "@type": "Role",
+          "roleName": "Managing Partner",
+          "startDate": "2004",
+          "worksFor": {
+            "@id": "https://santoshviswanathan.us/#willisford"
           }
         }
       ],
-      "email": "mailto:santoshviswanathan@msn.com",
+      "knowsAbout": [
+        "Automotive retail",
+        "Franchised automobile dealerships",
+        "Ford dealership management",
+        "Franchise dealer legislation",
+        "Used vehicle inventory trading between dealers",
+        "Automotive e-commerce",
+        "Dealership business process automation",
+        "Customer sales and service satisfaction"
+      ],
+      "memberOf": [
+        {
+          "@type": "Role",
+          "roleName": "Board Member",
+          "startDate": "2009",
+          "endDate": "2024",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Philadelphia Ford Dealer Advertising Fund"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Chairman, Legislative Committee",
+          "startDate": "2009",
+          "endDate": "2024",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Delaware Auto Dealers Association"
+          }
+        }
+      ],
+      "award": "Nominee, TIME Magazine Quality Dealer Award, 2020 (representing the Delaware Auto Dealers Association at the National Automobile Dealers Association)",
+      "email": "santoshviswanathan@msn.com",
       "address": [
         {
           "@type": "PostalAddress",
@@ -179,8 +221,47 @@
           "about": {
             "@id": "https://santoshviswanathan.us/#person"
           }
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Innovation Delaware magazine 2019-2020 profile of Santosh Viswanathan",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Innovation Delaware"
+          },
+          "about": {
+            "@id": "https://santoshviswanathan.us/#person"
+          }
         }
       ]
+    },
+    {
+      "@type": "AutoDealer",
+      "@id": "https://santoshviswanathan.us/#willisford",
+      "name": "Willis Ford",
+      "description": "Franchised Ford dealership in Smyrna, Delaware, where Santosh Viswanathan has been Managing Partner since 2004.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Smyrna",
+        "addressRegion": "DE",
+        "addressCountry": "US"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "Ford"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://santoshviswanathan.us/#20groupdealertrades",
+      "name": "20 Group Dealer Trades",
+      "url": "https://www.20groupdealertrades.com",
+      "description": "Online platform that let franchised automotive dealers across the United States trade pre-owned inventory directly with each other, launched in 2018 and closed in 2021.",
+      "foundingDate": "2018",
+      "dissolutionDate": "2021",
+      "founder": {
+        "@id": "https://santoshviswanathan.us/#person"
+      }
     }
   ]
 }
