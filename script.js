@@ -43,7 +43,8 @@
   });
   function onScroll() {
     var y = window.pageYOffset + 120, current = -1;
-    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+    // Page position, not offsetTop: #innovation sits inside the Career timeline
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.pageYOffset <= y) current = i; });
     if (window.innerHeight + window.pageYOffset >= document.body.offsetHeight - 4) current = links.length - 1;
     links.forEach(function (l, i) { l.classList.toggle('is-active', i === current); });
   }
