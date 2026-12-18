@@ -1,0 +1,157 @@
+/* About page. Builds on /style.min.css (fonts, colours, header, buttons, connect card, footer). */
+.ab-wrap{max-width:1760px;margin:0 auto;padding:0 var(--pad)}
+.ab-section{padding:clamp(56px,7.5vw,104px) 0}
+.ab-head h2{font-size:clamp(30px,3.6vw,42px);margin:10px 0 18px}
+.ab-head-center{text-align:center;max-width:720px;margin:0 auto clamp(36px,4.5vw,56px)}
+.ab-head-center .gold-rule{margin:0 auto}
+.ab-head-note{margin-top:20px;font-size:16px;line-height:1.6;color:var(--muted);max-width:32em}
+.ab-head-split{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-bottom:clamp(32px,4vw,48px)}
+.ab-head-split .ab-head-note{margin:0;max-width:26em}
+
+/* Reveal animation (enabled only when JS runs) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .8s cubic-bezier(.2,.65,.3,1)}
+.js .reveal.is-visible{opacity:1;transform:none}
+
+/* 1. Hero */
+.ab-hero{background:linear-gradient(90deg,#fff 0%,#f1f5fa 45%,#dfe8f3 100%);overflow:hidden}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(40px,6vw,96px);padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(56px,6vw,88px)}
+.ab-crumbs{display:flex;gap:8px;margin-bottom:22px;font-size:13px;color:var(--muted)}
+.ab-crumbs a{display:inline-block;padding:4px 0;margin:-4px 0;color:var(--muted);text-decoration:none}
+.ab-crumbs a:hover{color:var(--ink);text-decoration:underline}
+.ab-crumbs [aria-current]{color:var(--ink);font-weight:500}
+.ab-hero h1{margin-top:10px;font-family:var(--serif);font-weight:800;font-size:clamp(44px,6vw,74px);line-height:.98;letter-spacing:-.025em;color:var(--ink)}
+.ab-hero-role{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.2vw,23px);color:var(--ink)}
+.ab-hero .gold-rule{margin:22px 0}
+.ab-hero-lede{max-width:32em;font-size:18px;line-height:1.6;color:var(--ink)}
+.ab-hero-location{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--ink)}
+.ab-hero-location svg{flex:none;color:var(--gold)}
+.ab-hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.ab-hero-figure{position:relative;margin:0 18px 18px 0;justify-self:end;width:100%;max-width:504px}
+.ab-hero-figure::before{content:"";position:absolute;top:18px;left:18px;right:-18px;bottom:-18px;border:2px solid var(--gold);border-radius:18px}
+.ab-hero-frame{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:504/374;box-shadow:0 24px 60px rgba(11,42,82,.2)}
+.ab-hero-frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.8s cubic-bezier(.2,.65,.3,1)}
+.ab-hero-figure.is-visible .ab-hero-frame img,html:not(.js) .ab-hero-frame img{transform:none}
+.ab-hero-badge{position:absolute;left:-28px;bottom:28px;z-index:1;display:flex;flex-direction:column;gap:2px;padding:14px 20px 14px 18px;border-left:4px solid var(--gold);border-radius:10px;background:var(--navy);color:#fff;box-shadow:0 14px 32px rgba(7,29,59,.3)}
+.ab-badge-label{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ab-badge-value{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2}
+.ab-badge-sub{font-size:12.5px;color:rgba(255,255,255,.78)}
+
+/* Key figures */
+.ab-stats{color:#fff;background:radial-gradient(120% 180% at 85% 0%,#1d5a9c 0%,rgba(29,90,156,0) 55%),linear-gradient(100deg,#0a2447 0%,#0d3363 55%,#0a2a52 100%)}
+.ab-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:36px;padding-bottom:36px}
+.ab-stats-grid li{display:flex;flex-direction:column;gap:6px;padding:4px clamp(16px,2.4vw,36px);border-left:1px solid rgba(255,255,255,.18)}
+.ab-stats-grid li:first-child{padding-left:0;border-left:0}
+.ab-stat-num{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.2vw,42px);line-height:1.1;color:var(--gold);white-space:nowrap}
+.ab-stat-label{font-size:14px;line-height:1.45;color:rgba(255,255,255,.84)}
+
+/* 2. Executive overview */
+.ab-overview-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,104px);align-items:start}
+.ab-roles{display:flex;flex-wrap:wrap;gap:10px}
+.ab-roles li{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);background:#fff}
+.ab-roles li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.ab-statement{margin:28px 0 22px;padding-left:24px;border-left:3px solid var(--gold);font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.5vw,29px);line-height:1.32;color:var(--ink)}
+.ab-text{font-size:17px;line-height:1.65;color:var(--body);max-width:40em}
+
+/* 3. Career journey */
+.ab-journey{background:linear-gradient(180deg,#f3f6fb,#eef2f9)}
+.ab-timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ab-timeline::before{content:"";position:absolute;left:7px;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(224,169,26,.25))}
+.ab-milestone{position:relative;display:flex;flex-direction:column;padding-top:36px}
+.ab-milestone::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border:3px solid var(--gold);border-radius:50%;background:#f3f6fb;box-sizing:border-box}
+.ab-milestone-now::before{background:var(--gold)}
+.ab-milestone-year{align-self:flex-start;margin-bottom:14px;padding:3px 12px;border-radius:6px;background:#f7ecd0;font-size:15px;font-weight:600;color:var(--ink)}
+.ab-card{flex:1;padding:24px;border:1px solid #e3e8ef;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(11,42,82,.06);transition:box-shadow .3s,border-color .3s}
+.ab-card:hover{border-color:#d9c38a;box-shadow:0 14px 34px rgba(11,42,82,.12)}
+.ab-card h3,.ab-skill h3,.ab-gov h3,.ab-tile h3{font-family:var(--serif);font-weight:700;color:var(--ink);letter-spacing:-.005em}
+.ab-card h3{font-size:20px;line-height:1.2}
+.ab-card-meta{margin:6px 0 12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:var(--gold-text)}
+.ab-card p:last-child{font-size:15px;line-height:1.6;color:var(--body)}
+.ab-inline-link{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;white-space:nowrap}
+.ab-milestone-now .ab-card{border-color:transparent;background:var(--navy);box-shadow:0 14px 34px rgba(11,42,82,.22)}
+.ab-milestone-now .ab-card h3{color:#fff}
+.ab-milestone-now .ab-card-meta{color:var(--gold)}
+.ab-milestone-now .ab-card p:last-child{color:rgba(255,255,255,.85)}
+
+/* 4. Expertise */
+.ab-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ab-skill{position:relative;overflow:hidden;padding:28px 26px;border:1px solid #e3e8ef;border-radius:14px;background:#fff}
+.ab-skill::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.js .ab-skill.reveal{transition:opacity .8s cubic-bezier(.2,.65,.3,1),transform .45s cubic-bezier(.2,.65,.3,1),box-shadow .3s,border-color .3s}
+.ab-skill:hover,.js .ab-skill.reveal.is-visible:hover{transform:translateY(-4px);border-color:#d9c38a;box-shadow:0 16px 36px rgba(11,42,82,.12)}
+.ab-skill:hover::after{transform:scaleX(1)}
+.ab-icon{display:block;width:50px;height:50px;padding:12px;border-radius:12px;background:#f7ecd0;color:var(--gold-text);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ab-skill h3{margin:20px 0 8px;font-size:20px;line-height:1.2}
+.ab-skill p{font-size:15px;line-height:1.6;color:var(--body)}
+
+/* 5. Governance */
+.ab-governance{color:#fff;background:radial-gradient(110% 140% at 92% 0%,#1d5a9c 0%,rgba(29,90,156,0) 55%),linear-gradient(100deg,#071d3b 0%,#0b2a52 60%,#0a2a52 100%)}
+.ab-governance-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ab-governance .eyebrow{color:var(--gold)}
+.ab-governance h2{color:#fff}
+.ab-governance .ab-head-note{color:rgba(255,255,255,.76)}
+.ab-gov-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ab-gov{padding:26px 26px 28px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);transition:border-color .3s,background .3s}
+.ab-gov:hover{border-color:rgba(224,169,26,.7);background:rgba(255,255,255,.08)}
+.ab-gov-tag{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(224,169,26,.14);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ab-gov h3{margin-top:16px;font-size:21px;line-height:1.25;color:#fff}
+.ab-gov p{margin-top:6px;font-size:15px;color:rgba(255,255,255,.8)}
+
+/* 6. Achievements */
+.ab-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ab-tile{padding:clamp(26px,3vw,36px);border:1px solid #e3e8ef;border-radius:16px;background:#fff}
+.ab-tile-award{background:linear-gradient(135deg,#fdf8ea,#f7ecd0);border-color:#efdfb2}
+.ab-tile-award .ab-icon{background:#fff}
+.ab-tile-award .ab-tile-kicker{color:#805c00}
+.ab-tile-law{background:linear-gradient(135deg,#f5f8fc,#e9eff7)}
+.ab-icon-lg{width:56px;height:56px;padding:13px;margin-bottom:20px}
+.ab-tile-kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.ab-tile h3{margin:8px 0 10px;font-size:clamp(22px,2.2vw,26px);line-height:1.2}
+.ab-tile p:not(.ab-tile-kicker){font-size:15.5px;line-height:1.6;color:var(--body)}
+.ab-tile-law{display:flex;flex-direction:column;justify-content:flex-end}
+.ab-tile-media{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ab-tile-media img{width:100%;max-width:460px;aspect-ratio:385/226;object-fit:cover;border-radius:12px;box-shadow:0 2px 10px rgba(11,42,82,.12)}
+.ab-tile-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.ab-achievements{padding-bottom:clamp(40px,5vw,64px)}
+.about-page .connect{padding-top:0}
+
+/* Tablet */
+@media (max-width:1100px){
+  .site-nav ul{gap:22px}
+  .ab-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .ab-stats-grid li:nth-child(3){padding-left:0;border-left:0}
+}
+@media (max-width:900px){
+  .site-nav ul{gap:16px}
+  .ab-hero-grid{grid-template-columns:1fr}
+  .ab-hero-figure{justify-self:start;max-width:460px}
+  .ab-hero-badge{left:auto;right:-6px;bottom:-22px}
+  .ab-overview-grid,.ab-governance-grid{grid-template-columns:1fr}
+  .ab-head-split{flex-direction:column;align-items:flex-start}
+  .ab-timeline{grid-template-columns:1fr;gap:28px;padding-left:36px}
+  .ab-timeline::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(224,169,26,.25))}
+  .ab-milestone{padding-top:0}
+  .ab-milestone::before{left:-36px;top:4px}
+  .ab-milestone-year{margin-bottom:12px}
+}
+@media (max-width:720px){
+  .ab-hero-grid{padding-bottom:64px}
+  .ab-hero-actions .btn{flex:1 1 200px}
+  .ab-hero-figure{margin-right:14px}
+  .ab-hero-figure::before{top:14px;left:14px;right:-14px;bottom:-14px}
+  .ab-hero-badge{right:-8px;padding:11px 16px 11px 14px}
+  .ab-badge-value{font-size:18px}
+  .ab-stat-num{font-size:28px}
+  .ab-stat-label{font-size:13px}
+  .ab-stats-grid li{padding:0 0 0 16px}
+  .ab-skills,.ab-gov-list,.ab-bento{grid-template-columns:1fr}
+  .ab-tile-media{grid-template-columns:1fr}
+  .ab-tile-actions .btn{flex:1 1 200px}
+  .ab-statement{padding-left:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .ab-hero-frame img{transform:none;transition:none}
+  .ab-skill,.ab-card,.ab-gov{transition:none}
+}

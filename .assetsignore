@@ -11,3 +11,6 @@ wrangler.jsonc
 worker.js
 style.css
 script.js
+
+# Local tooling
+.claude

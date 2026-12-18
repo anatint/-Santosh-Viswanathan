@@ -37,9 +37,12 @@
   });
 
   // Highlight the active nav item
-  var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+  var sections = links.map(function (l) {
+    var h = l.getAttribute('href');
+    return h.charAt(0) === '#' ? document.querySelector(h) : null;
+  });
   function onScroll() {
-    var y = window.pageYOffset + 120, current = 0;
+    var y = window.pageYOffset + 120, current = -1;
     sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
     if (window.innerHeight + window.pageYOffset >= document.body.offsetHeight - 4) current = links.length - 1;
     links.forEach(function (l, i) { l.classList.toggle('is-active', i === current); });
