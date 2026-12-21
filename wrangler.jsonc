@@ -2,6 +2,9 @@
   "name": "santosh-viswanathan",
   "main": "worker.js",
   "compatibility_date": "2026-11-23",
+  "vars": {
+    "BREVO_LIST_ID": "3"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

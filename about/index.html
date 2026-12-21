@@ -33,7 +33,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin-variable.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-variable.woff2" crossorigin>
-<link rel="stylesheet" href="/style.min.css">
+<link rel="stylesheet" href="/style.min.css?v=4">
 <link rel="stylesheet" href="/about/about.css?v=3">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__abReady)document.documentElement.classList.remove('js')},3000)</script>
 
@@ -323,6 +323,21 @@
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/santoshviswanathanautomotive" target="_blank" rel="noopener me">View LinkedIn Profile <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+    <div class="signup-card">
+      <div class="signup-copy">
+        <h2 id="signup-title">Stay in Touch</h2>
+        <p>Leave your email to receive updates from Santosh Viswanathan.</p>
+      </div>
+      <form class="signup-form" action="/api/subscribe" method="post" novalidate>
+        <label class="sr-only" for="signup-email-about">Email address</label>
+        <input id="signup-email-about" type="email" name="email" placeholder="Your email address" autocomplete="email" required maxlength="254">
+        <div class="signup-hp" aria-hidden="true"><label for="signup-website-about">Website</label><input id="signup-website-about" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+        <p class="signup-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -345,5 +360,6 @@
 </footer>
 
 <script src="/about/about.js?v=3" defer></script>
+<script src="/signup.js?v=1" defer></script>
 </body>
 </html>

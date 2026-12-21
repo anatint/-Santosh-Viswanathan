@@ -16,6 +16,53 @@ function cacheControlFor(pathname) {
   return null; // HTML, CSS, JS, robots, sitemap: keep default revalidation
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function json(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+// Email signup: adds the address to the Brevo list (free plan, Contacts API).
+async function handleSubscribe(request, env) {
+  if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
+
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== "https://" + CANONICAL_HOST) return json({ error: "Forbidden." }, 403);
+
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return json({ error: "Invalid request." }, 400);
+  }
+
+  // Honeypot: bots fill the hidden "website" field. Pretend success.
+  if (data && data.website) return json({ ok: true }, 200);
+
+  const email = String((data && data.email) || "").trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 254) {
+    return json({ error: "Please enter a valid email address." }, 400);
+  }
+
+  if (!env.BREVO_API_KEY) return json({ error: "Signup is not available right now." }, 503);
+
+  const res = await fetch("https://api.brevo.com/v3/contacts", {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ email, listIds: [Number(env.BREVO_LIST_ID)], updateEnabled: true }),
+  });
+
+  if (res.ok) return json({ ok: true }, 200);
+
+  const detail = await res.text();
+  console.log("Brevo error", res.status, detail.slice(0, 300));
+  if (res.status === 400 && detail.includes("duplicate")) return json({ ok: true }, 200);
+  return json({ error: "Something went wrong. Please try again." }, 502);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -27,6 +74,8 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
     }
+
+    if (url.pathname === "/api/subscribe") return handleSubscribe(request, env);
 
     const response = await env.ASSETS.fetch(request);
     const out = new Response(response.body, response);
