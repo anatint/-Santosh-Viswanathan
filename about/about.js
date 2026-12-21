@@ -16,7 +16,7 @@
     setMenu(toggle.getAttribute('aria-expanded') !== 'true');
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 720) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
 
   // In-page links: offset for the sticky header and close the menu
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {

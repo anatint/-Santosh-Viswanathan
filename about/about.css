@@ -123,7 +123,13 @@
   .ab-stats-grid li:nth-child(3){padding-left:0;border-left:0}
 }
 @media (max-width:900px){
-  .site-nav ul{gap:16px}
+  .nav-toggle{display:flex}
+  .site-nav{position:absolute;left:0;right:0;top:var(--header-h);background:#fff;border-top:1px solid #e3e8ef;box-shadow:0 12px 24px rgba(11,42,82,.12);display:none}
+  .site-nav.is-open{display:block}
+  .site-nav ul{flex-direction:column;gap:0;padding:6px var(--pad) 12px}
+  .site-nav a{padding:14px 0;border-bottom:1px solid #eef1f5}
+  .site-nav a::after{display:none}
+  .site-nav a.is-active{color:var(--gold-text)}
   .ab-hero-grid{grid-template-columns:1fr}
   .ab-hero-figure{justify-self:start;max-width:460px}
   .ab-hero-badge{left:auto;right:-6px;bottom:-22px}
