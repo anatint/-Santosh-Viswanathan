@@ -2,6 +2,9 @@
   "name": "santosh-viswanathan",
   "main": "worker.js",
   "compatibility_date": "2026-11-23",
+  "triggers": {
+    "crons": ["0 9 * * 1"]
+  },
   "vars": {
     "BREVO_LIST_ID": "3"
   },

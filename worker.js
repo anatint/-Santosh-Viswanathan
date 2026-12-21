@@ -88,4 +88,14 @@ export default {
 
     return out;
   },
+
+  // Weekly keep-alive: Brevo expires API keys after 90 days without use,
+  // so read the signup list once a week even if nobody has signed up.
+  async scheduled(event, env) {
+    if (!env.BREVO_API_KEY) return;
+    const res = await fetch("https://api.brevo.com/v3/contacts/lists/" + Number(env.BREVO_LIST_ID), {
+      headers: { "api-key": env.BREVO_API_KEY, Accept: "application/json" },
+    });
+    console.log("Brevo keep-alive", res.status);
+  },
 };
